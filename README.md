@@ -10,7 +10,7 @@ Console Game
   terminals, relics, and ancient structures.
 - Scavenge for lost resources and return to Home Base [B] for sell your haul.
 
-[ CONTROLS ]
+# CONTROLS 
 [W] [A] [S] [D]  - Move Robot
 [H]              - Toggle Help Menu
 [M]              - Open Shop / Upgrades
