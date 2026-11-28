@@ -55,6 +55,7 @@ typedef enum {
     BLOCK_AUDIO_LOG,
     BLOCK_BROKEN_ROBOT,
     BLOCK_RADIO_TOWER,
+    BLOCK_BULB,
     // ...
     BLOCK_MAX_TYPES
 } BlockType;

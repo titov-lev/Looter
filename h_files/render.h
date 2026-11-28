@@ -20,5 +20,6 @@ void clearScreen();
 void show_inventory_menu(const Looter *player);
 void show_help_menu(void);
 void show_base_menu(Looter *player);
+int exit_tabale(World *world, Looter *looter);
 
 #endif //LOOTER_RENDER_H

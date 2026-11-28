@@ -145,28 +145,28 @@ const Object all_object[BLOCK_MAX_TYPES] ={
         .height = 1,
         .price = 100,
         .min_distance = 20,
-        .rar = 15,
+        .rar = 4,
         .description = "A watch. Still ticking? No. Just another stopped clock."
     },
     [BLOCK_GOLD_BAR] ={
         .name = "Gold Bar",
         .model = "$AU",
-        .weight = 2,
-        .volume = 0.5f,
+        .weight = 4,
+        .volume = 5,
         .can_go = 1,
         .can_up = 1,
         .width = 1,
         .height = 1,
         .price = 250,
         .min_distance = 50,
-        .rar = 3,
+        .rar = 2,
         .description = "Gold! Humans really liked this shiny metal."
     },
     [BLOCK_DIAMOND] ={
         .name = "Diamond",
         .model = " <>",
         .weight = 0.1f,
-        .volume = 0.01f,
+        .volume = 1,
         .can_go = 1,
         .can_up = 1,
         .width = 1,
@@ -253,7 +253,7 @@ const Object all_object[BLOCK_MAX_TYPES] ={
     },
     [BLOCK_BODY_OF_WATER]={
         .name = "Body of Water",
-        .model = "W",
+        .model = "~~~",
         .height = 3,
         .width = 2,
         .can_go = 0,
@@ -321,7 +321,21 @@ const Object all_object[BLOCK_MAX_TYPES] ={
         .price = 9,
         .min_distance = 10,
         .rar = 3,
-        .description = "[Planetary cleanup is behind schedule. Human personnel have been evacuated. Awaiting their return.] - Understood. I'll keep working. I don't want them to come back to a dirty planet."
+        .description = "[Planetary cleanup is behind schedule. Human personnel have been evacuated. Awaiting their return.] - Understood. I'll keep working. I don't want them to come back to a dirty planet.",
+    },
+    [BLOCK_BULB] = {
+        .name = "Bulb",
+        .model = "@> ",
+        .weight = 0.5f,
+        .volume = 0.2f,
+        .height = 1,
+        .width = 1,
+        .can_go = 1,
+        .can_up = 1,
+        .price = 0.9f,
+        .min_distance = 10,
+        .rar = 65,
+
     }
 
 };

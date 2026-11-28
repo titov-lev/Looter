@@ -92,7 +92,7 @@ int main(int argc, char *argv[]) {
                 new_x++;
             }
             else if (key == 'q' || key == 'Q') {
-                running = 0;
+                running = exit_tabale(&world,&player);
                 continue;
             }
             else if (key == 'h' || key == 'H') {

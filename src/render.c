@@ -5,6 +5,8 @@
 #include <string.h>
 
 #include <conio.h>
+#include <ctype.h>
+
 #include "../h_files/game.h"
 #include "../h_files/world.h"
 const int screen_x = 10;
@@ -14,6 +16,42 @@ const float start_prisce_voume = 5;
 #define MODEL_COUNT 4
 
 #define UPGRADE_OPTIONS_COUNT (3 + MODEL_COUNT)
+
+int exit_tabale(World *world, Looter *looter) {
+    while (1) {
+        printf("\n");
+        printf("====================================================\n");
+        printf("              ROBO LOOTER - SYSTEM EXIT             \n");
+        printf("====================================================\n");
+        printf("+--------------------------------------------------+\n");
+        printf("| Are you sure you want to quit the wasteland?     |\n");
+        printf("|   [Y]       - Yes, power down unit               |\n");
+        printf("|   [N / ESC] - No, resume scavenging              |\n");
+        printf("+--------------------------------------------------+\n");
+
+        char key = (char)_getch();
+
+        if (key == 0 || (unsigned char)key == 0xE0) {
+            (void)_getch();
+            continue;
+        }
+
+        char ch = (char)tolower((unsigned char)key);
+
+        if (ch == 'y' || ch == 'Y') {
+            printf(">> Powering down unit... Goodbye, looter.\n");
+            return 0;
+        }
+
+        if (ch == 'n' || key == 27 || key == 'N') {
+            printf(">> Shutdown aborted. Back to scavenging.\n");
+            render_screen(world, looter);
+            return 1;
+        }
+
+        printf(">> [ERR] Unknown command. Press [Y] or [N].\n");
+    }
+}
 
 
 
@@ -217,9 +255,9 @@ static float get_compass_price(int current_level) {
 static float get_model_price(int model_idx) {
     switch (model_idx) {
         case 0: return 0.0f;
-        case 1: return 25.0f;
-        case 2: return 50.0f;
-        case 3: return 80.0f;
+        case 1: return 70.0f;
+        case 2: return 90.0f;
+        case 3: return 150.0f;
         default: return 50.0f;
     }
 }
@@ -526,8 +564,8 @@ void print_compass(const Looter *player, int base_x, int base_y) {
     else if (dx < 0 && dy == 0) dir = "WEST [<]";
     else if (dy < 0 && dx > 0)  dir = "NORTH-EAST [/^]";
     else if (dy < 0 && dx < 0)  dir = "NORTH-WEST [^\\]";
-    else if (dy > 0 && dx < 0)  dir = "SOUTH-EAST [v\\]";
-    else if (dy > 0 && dx > 0)  dir = "SOUTH-WEST [/v]";
+    else if (dy > 0 && dx < 0)  dir = "SOUTH-WEST [v\\]";
+    else if (dy > 0 && dx > 0)  dir = "SOUTH-EAST [/v]";
 
     if (player->compass_level == 1) {
         printf("[COMPASS v1.0]: Base Direction: %s\n", dir);
